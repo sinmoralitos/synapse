@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SYNAPSE · Parque temático de inteligencia artificial</title>
+  <meta name="generator" content="SYNAPSE APP V0.4" />
+  <meta name="description" content="SYNAPSE APP: tu visita al parque temático de inteligencia artificial." />
+  <meta name="theme-color" content="#F5F5F7" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SYNAPSE" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/img/brand/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/experiences.css" />
+  <link rel="stylesheet" href="css/art.css" />
+  <link rel="stylesheet" href="css/park.css" />
+  <!-- Three.js (local, sin CDN). Se carga solo cuando una obra 3D lo necesita. -->
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app" id="app" data-chrome="off">
+    <main class="view" id="view" aria-live="polite"></main>
+
+    <nav class="tabbar glass glass--strong" id="tabbar" aria-label="Navegación principal"></nav>
+  </div>
+
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:40px;color:#fff;font-family:sans-serif">SYNAPSE APP necesita JavaScript activado.</p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

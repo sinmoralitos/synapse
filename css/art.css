@@ -1,0 +1,51 @@
+/* ==========================================================================
+   SYNAPSE V0.3 ART · obras generativas (Tu Huella, Tu Reflejo, Identidad viva)
+   La obra es protagonista: sin contenedores, sobre blanco, con espacio negativo.
+   ========================================================================== */
+
+.art-host { position: relative; width: 100%; height: 100%; }
+.art-canvas { display: block; width: 100%; height: 100%; }
+.art-svg, .art-svg svg { width: 100%; height: 100%; }
+.art-host.is-paused svg * { animation-play-state: paused !important; }
+
+.art-frame { position: relative; aspect-ratio: 1; margin: 0 auto; }
+.art-frame::before {
+  content: ""; position: absolute; inset: 8%; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 10%, transparent), transparent 75%);
+}
+.art-frame--intro { width: calc(100% + 2 * var(--pad)); margin: -24px calc(var(--pad) * -1) 0; }
+.art-frame--build { width: min(82%, 340px); margin-top: -18px; transition: width var(--t-slow) var(--ease); }
+.art-frame--final { width: calc(100% + 2 * var(--pad)); margin: -40px calc(var(--pad) * -1) -10px; }
+.art-controls { position: absolute; right: calc(var(--pad) + 2px); bottom: 14px; display: flex; gap: 8px; }
+.art-controls .icon-btn { width: 38px; height: 38px; }
+.art-controls .icon-btn svg { width: 17px; height: 17px; }
+.art-caption { text-align: center; font-size: 12.5px; color: var(--ink-3); }
+
+/* El resultado de Tu Huella ya no usa recuadro */
+.huella-result { gap: 12px; }
+.exp-intro .art-frame + .reveal { margin-top: -10px; }
+
+/* Identidad viva */
+.profile-identity { position: relative; width: 280px; height: 280px; margin: -10px auto -6px; }
+.profile-identity__reset { position: absolute; right: 0; bottom: 6px; color: var(--ink-3); }
+
+/* Tu Reflejo · pantalla completa */
+.nx { background: radial-gradient(120% 80% at 50% 38%, #ffffff 0%, #f7f5fc 55%, #f2f1f7 100%); }
+.nx::after { animation-duration: 1.1s; }
+.nx__art { position: absolute; inset: 0; }
+.nx__art .art-canvas { touch-action: none; }
+.nx__phases { display: flex; gap: 6px; }
+.nx__phases span { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.14); transition: background var(--t-med), transform var(--t-med) var(--spring); }
+.nx__phases span.is-on { background: var(--accent-fill); transform: scale(1.15); }
+.nx__caption { display: grid; gap: 2px; justify-items: center; bottom: auto; top: calc(var(--safe-t) + 66px); }
+.nx__num { font-size: 12px; color: var(--ink-3); }
+.nx__phase { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.nx__caption.is-in { animation: caption-hold 2.2s var(--ease) both; }
+@keyframes caption-hold { 0% { opacity: 0; transform: translateY(6px); filter: blur(6px); } 20%, 80% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; } }
+.nx__skip { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-b) + 28px); }
+.nx__panel { max-height: 40dvh; }
+
+/* Contemplación: la obra se recoloca sobre el panel para verse completa */
+.nx__art { transition: bottom 900ms var(--ease); }
+.nx.is-contemplating .nx__art { bottom: min(44dvh, 380px); top: calc(var(--safe-t) + 40px); }
+.nx.is-contemplating .nx__caption { opacity: 0 !important; }
